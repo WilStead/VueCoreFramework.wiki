@@ -57,7 +57,7 @@ Can be applied to any property which is displayed with a text field (including n
 ### `RangeAttribute`
 Can be used to set the minimum and maximum values accepted in most field types. For most text fields, this indicates the minimum and maximum string lengths accepted. For numeric text fields, it indicates the minimum and maximum values accepted. For `DateTime` fields it indicates the earliest and latest date/times allowed. For duration-type fields, it indicates the shortest and longest durations accepted (as `TimeSpan` strings; negative values are allowed). Other field types ignore range.
 
-### StepAttribute
+### `StepAttribute`
 Can be used on a numeric property to indicate the step value used when the up/down spinners are used, and to define the smallest precision accepted by the text field. Can also be used for duration-type properties to indicate the step for the seconds field (if used). Note that although `TimeSpan` `Ticks` allow a much smaller precision, the fields used for durations in VueCoreFramwwork use [moment.js](https://momentjs.com/) internally, which means the minimum precision that will actually be preserved for a duration is milliseconds (`0.001`).
 
 ### `TextAttribute`
