@@ -2,7 +2,7 @@
 
 There is an object called `uiState` in `ClientApp/store/uiStore.ts` with an array property called `menuItems` which describes the static menu items that will appear on the site's navigation menu. See the `MenuItem` interface in the same file for documentation of the format the array's items must fit.
 
-One of the menu items must have a true `dataHook` property, which tells the framework which menu item is the root where all dynamically added data items will be appended.
+One of the menu items must have a true `dataHook` property, which tells VueCoreFramework which menu item is the root where all dynamically added data items will be appended.
 
 ## Dynamic Menu Items
 
