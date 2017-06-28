@@ -10,6 +10,8 @@ In order to get your data to appear on the front end site, at least one of your 
 
 The `Category` property allows you to customize the exact structure of the menu, and to locate your class exactly where you wish within it. It accepts a string with the format "`supertype/type/subtype`", with as many levels in the hierarchy as you like. The class you are decorating is always the last segment in the chain, and the string used for the segment will replace the class name as the menu item's text. If any segment prior to the last doesn't already exist in the menu, it will be added; and if any other data classes re-use those segments, they will be combined.
 
+Note that the category hierarchy you create in your menu doesn't necessarily need to have anything to do with the actual relationships that exist in the database. This allows you to create a clear, user-friendly navigation scheme regardless of how complex your data schema may be.
+
 ## Entities without Menu Items
 
 Any entity classes which you do not decorate with the `MenuClassAttribute` will not appear on the navigation menu, and therefore will only be accessible on the client front end through navigation properties on the items which you _do_ add to the menu. This allows you to define certain classes as "top-level" classes which can be accessed directly, while others are "child" types which are only found by clicking through properties on the top-level items.
