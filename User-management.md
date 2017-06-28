@@ -1,4 +1,4 @@
-By default VueCoreFramework has four main roles for site users: the __Site Administrator__, other __Administrators__, group managers, and other users.
+By default VueCoreFramework has four main roles for site users: the [__Site Administrator__](#the-site-administrator), other [__Administrators__](#administrators), [__group managers__](#managers), and other users.
 
 ## The site administrator
 There is always exactly one site administrator, who is always also a member of the administrators group. This person's sole unique capacity is the ability to add or remove other users from the administrator role. Centralizing this to a single user precludes the possibility of conflicts among administrators, and provides a single point of ultimate authority.
