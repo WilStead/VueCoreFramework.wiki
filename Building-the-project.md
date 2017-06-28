@@ -9,3 +9,5 @@ Once you have your own version of the project, there are a few steps you will ne
 4. You will need to add some [secrets](https://docs.microsoft.com/en-us/aspnet/core/security/app-secrets) to the project. When you deploy to production, these are expected to be replaced by environment variables, but during development the project expects to find certain things there. A sample is available in the project code which shows the expected structure, called `secrets_example.json`.
 
 When you're ready to build for production, you can use `dotnet publish -c Release`, or Publish from the Visual Studio Build menu, to compile for Release and invoke webpack with the `--env.prod` flag.
+
+This project was initially started from a [JavaScriptServices](https://github.com/aspnet/JavaScriptServices) template, and that would be a good starting point to learn more about the build and/or deploy process.
