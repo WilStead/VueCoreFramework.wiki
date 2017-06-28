@@ -1,0 +1,7 @@
+In addition to dynamically bound [Entity Framework](https://docs.microsoft.com/en-us/ef/core/) data classes, it is almost certain that you will need to provide at least some custom content on your site. Although you are certainly free to rewrite the project in whatever way you see fit to incorporate your own content, what follows is a set of recommended ways to add to the site using the existing framework.
+
+## Extra content for your data
+If you have content which belongs thematically with one of your data classes, use the `DashboardTableContent` or `DashboardFormContent` [[Attributes|The-menu#all-entity-types]] to indicate a [Vue component](https://vuejs.org/v2/guide/single-file-components.html) which should appear above data tables or forms (or both, if you set them to the same path). This can contain whatever content you wish, even a complex page with nested components, controls, and so forth.
+
+## Other content
+If you add other [Vue](https://vuejs.org/) components, you will need to add [router](https://github.com/vuejs/vue-router) links in the `routes` object in `ClientApp/router.ts` (see [vue-router's documentation](https://router.vuejs.org/) for more information). You will probably also wish to [[add entries to the menu|The menu]] for any top-level entry-points to your content.
