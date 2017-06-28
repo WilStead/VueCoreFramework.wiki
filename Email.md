@@ -4,4 +4,4 @@ The framework uses email for a variety of user-validation tasks (e.g. confirming
 
 There is also one setting which is expected to be stored in [app secrets](https://docs.microsoft.com/en-us/aspnet/core/security/app-secrets) (see [[Building the project]] for more info).
 
-If you do not wish to configure the framework to use email in this way, you should open `Services.IEmailSender` and search for all references to `SendEmailAsync` to find the places where you will need to change the project's code.
+If you do not wish to configure the framework to use email in this way, you should open `Services.IEmailSender.cs` and search for all references to `SendEmailAsync` to find the places where you will need to change the project's code.
