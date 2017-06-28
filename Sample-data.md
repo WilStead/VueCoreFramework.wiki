@@ -1,5 +1,7 @@
 The project comes pre-loaded with a some sample code intended for demonstration purposes. This allows you to see the framework performing its job of automatically wiring up a single-page-application and all the necessary views based on your [Entity Framework](https://docs.microsoft.com/en-us/ef/core/) scaffolding. It is strongly recommended that when you look at the project for the first time, you run it in debug mode and explore an intact version of the sample app, to see how all the parts are intended to work together before you follow the steps below.
 
+The sample data class files also contain extensive documentation intended to help you learn how to use the framework's dynamic data binding using examples with explanations.
+
 What follows is a list of all the places in the program where you should remove or change sample code to make the project your own. Of course the entire project can be rewritten to your liking, but anything not listed below is part of the code that makes the framework work as designed, not just sample data.
 1. In `ClientApp/components/data`, the folder named `country` contains a sample partial view, and should be deleted.
 2. `ClientApp/components/home/home.vue` should be rewritten (_not deleted!_) with your own homepage content. You are free to make this a complex view with sub-components, but if you change the name or path to this file you will need to replace the code in `ClientApp/router.ts` that points here.
