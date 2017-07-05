@@ -13,7 +13,7 @@ Unless you specify otherwise with property Attributes, as described below, VueCo
 * `string` - A text field.
 * `TimeSpan` - A set of numeric text fields. See [[here|Durations and TimeSpans]] for more information.
 * All numeric types - A text field with the numeric type applied (only numbers are accepted as input, and up/down arrows allow spinning the values in addition to direct text input). Unless you specify otherwise (see below) the step value for real types defaults to `0.1`, and for integer types it defaults to 1.
-* Any other type is displayed as a non-interactive label.
+* Any other type is displayed as a non-interactive label. This includes entity types which are not actual navigation properties (such as computed properties which return an entity type).
 
 ## Attributes
 
@@ -22,6 +22,7 @@ Property attribute decorators allow you to tell VueCoreFramework about each of y
 ### `DataTypeAttribute`
 Can be used to inform VueCoreFramework what type of data a property represents. This is optional in most cases, as VueCoreFramework is able to make a guess based on the property type, but in some cases it can be helpful to make the type explicit.
 * Use a custom type of `"Color"` to indicate that a `string` property represents a color. This will cause the property's field on the form to display a color picker rather than a text field. The data will be represented as a 7-character hex string (in the format `#000000`). __Note__ that this raw string representation will be shown on data tables, which only display text, not rich content like colors. For this reason you are encouraged to use the `HideInTable` variant of the `HiddenAttribute` (described above) to avoid this non-user-friendly appearance on tables, although that is up to you.
+* The custom type `"Label"` can be used on any property to indicate that regardless of its type it should be displayed as a read-only label. Note that the property's ToString value will be used as the text of the label, so if the property's type doesn't have nicely-formatted ToString output, you should consider hiding the property instead, and providing a computed property decorated with the `"Label"` type which converts its value into a user-friendly string.
 * The custom type `"Name"` can be used on a `string` property to indicate that it is the name of the data item. This does not change the type of field used (it will still be a standard text field), but it signals VueCoreFramework that this property is to be treated like a sort of heading for the item: it will be pulled to the top of the form, and to the left-most column on data tables.
 * The `Currency` type can be used on numeric properties to automatically apply a `Step` value of `0.01`.
 * The `Date` type indicates that a `DateTime` property is to use a date picker only, not both date and time pickers.
