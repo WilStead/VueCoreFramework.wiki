@@ -19,6 +19,11 @@ Unless you specify otherwise with property Attributes, as described below, VueCo
 
 Property attribute decorators allow you to tell VueCoreFramework about each of your properties. While VueCoreFramework will work correctly without them in most cases by using default values, these defaults may not line up with your database schema, so you are advised to carefully read through the documentation below in order to ensure that everything works properly.
 
+### `CulturalAttribute`
+Only applicable to text properties of type `string`, this attribute enables user localization of a property. The property's value will be stored as a stringified [JSON](http://www.json.org/) object whose keys are culture codes (e.g. `"en-US"`), with keys equal to the localized value of the property for that culture. The front end client will only display the value appropriate for the user's current culture (which is `"en-US"` by default, and can be configured in the user's profile). When the user edits a value, the new value will be saved in the JSON object for the current culture, leaving all other localized values intact.
+
+The JSON object will also have a key called `"default"` whose value will be the culture code used to initially set the value of the property. This default determines which localized value will be returned when a culture is specified which has no value set for the property.
+
 ### `DataTypeAttribute`
 Can be used to inform VueCoreFramework what type of data a property represents. This is optional in most cases, as VueCoreFramework is able to make a guess based on the property type, but in some cases it can be helpful to make the type explicit.
 * Use a custom type of `"Color"` to indicate that a `string` property represents a color. This will cause the property's field on the form to display a color picker rather than a text field. The data will be represented as a 7-character hex string (in the format `#000000`). __Note__ that this raw string representation will be shown on data tables, which only display text, not rich content like colors. For this reason you are encouraged to use the `HideInTable` variant of the `HiddenAttribute` (described above) to avoid this non-user-friendly appearance on tables, although that is up to you.
