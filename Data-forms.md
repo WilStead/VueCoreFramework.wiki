@@ -23,7 +23,6 @@ Property attribute decorators allow you to tell VueCoreFramework about each of y
 Can be used to inform VueCoreFramework what type of data a property represents. This is optional in most cases, as VueCoreFramework is able to make a guess based on the property type, but in some cases it can be helpful to make the type explicit.
 * Use a custom type of `"Color"` to indicate that a `string` property represents a color. This will cause the property's field on the form to display a color picker rather than a text field. The data will be represented as a 7-character hex string (in the format `#000000`). __Note__ that this raw string representation will be shown on data tables, which only display text, not rich content like colors. For this reason you are encouraged to use the `HideInTable` variant of the `HiddenAttribute` (described above) to avoid this non-user-friendly appearance on tables, although that is up to you.
 * The custom type `"Label"` can be used on any property to indicate that regardless of its type it should be displayed as a read-only label. Note that the property's ToString value will be used as the text of the label, so if the property's type doesn't have nicely-formatted ToString output, you should consider hiding the property instead, and providing a computed property decorated with the `"Label"` type which converts its value into a user-friendly string.
-* The custom type `"Name"` can be used on a `string` property to indicate that it is the name of the data item. This does not change the type of field used (it will still be a standard text field), but it signals VueCoreFramework that this property is to be treated like a sort of heading for the item: it will be pulled to the top of the form, and to the left-most column on data tables.
 * The `Currency` type can be used on numeric properties to automatically apply a `Step` value of `0.01`.
 * The `Date` type indicates that a `DateTime` property is to use a date picker only, not both date and time pickers.
 * The `DateTime` type is not really necessary, as VueCoreFramework recognizes `DateTime` properties automatically, but it is recognized.
@@ -54,6 +53,9 @@ Can be applied to a property to indicate that it should not be shown on the clie
 
 ### `IconAttribute`
 Can be applied to any property which is displayed with a text field (including non-string properties which use text fields, such as numeric types), `bool` properties, and `enum` properties. Its `Icon` property accepts a string which must be the name of a [Material Icon](https://material.io/icons/) (replace spaces with underscores). This icon will be displayed on the left side of the field.
+
+### `NameAttribute`
+Can be applied to any property to indicate that it is the name of the data item. This signals VueCoreFramework that this property is to be treated like a sort of heading for the item: it will be pulled to the top of the form, and to the left-most column on data tables.
 
 ### `RangeAttribute`
 Can be used to set the minimum and maximum values accepted in most field types. For most text fields, this indicates the minimum and maximum string lengths accepted. For numeric text fields, it indicates the minimum and maximum values accepted. For `DateTime` fields it indicates the earliest and latest date/times allowed. For duration-type fields, it indicates the shortest and longest durations accepted (as `TimeSpan` strings; negative values are allowed). Other field types ignore range.
