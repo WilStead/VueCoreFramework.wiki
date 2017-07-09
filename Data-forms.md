@@ -62,6 +62,11 @@ Can be applied to any property which is displayed with a text field (including n
 ### `NameAttribute`
 Can be applied to any property to indicate that it is the name of the data item. This signals VueCoreFramework that this property is to be treated like a sort of heading for the item: it will be pulled to the top of the form, and to the left-most column on data tables.
 
+### `NavigationAttribute`
+Can be applied to any non-collection navigation property to manage the controls shown on its field. Setting its `NavigationType` property to `"reference"` restricts the field to displaying only view/edit controls (no add, select, or delete controls, even if the relationship would normally allow these). Setting it to `"single"` restricts the field to displaying only add, delete, and view/edit controls (no select control even for many-to-one relationships).
+
+Note that you cannot *add* controls to relationships which don't normally support them; this attribute merely allows you to remove ones which you do not want to allow. Note also that this attribute has no effect on collection navigation properties. Applying it will not replace their usual, specialized data table controls with the simple buttons used for a single-object navigation property.
+
 ### `RangeAttribute`
 Can be used to set the minimum and maximum values accepted in most field types. For most text fields, this indicates the minimum and maximum string lengths accepted. For numeric text fields, it indicates the minimum and maximum values accepted. For `DateTime` fields it indicates the earliest and latest date/times allowed. For duration-type fields, it indicates the shortest and longest durations accepted (as `TimeSpan` strings; negative values are allowed). Other field types ignore range.
 
