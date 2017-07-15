@@ -3,6 +3,8 @@ The VueCoreFramework provides some built-in globalization support.
 ## Server Side
 The server-side C# code uses the default [ASP.NET Core globalization model](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/localization). Make sure to read that documentation for information on how to implement localization for server-side messages. When adding support for additional languages, make sure to add them to the `supportedCultures` list in the `ConfigureServices` method in `Startup.cs` as well as creating the appropriate resource files. Besides being required for server-side localization, the API uses this collection to tell the client which languages should be made available as choices to the user.
 
+Also see the `Models.Ilocalizable` interface, which allows you to override `ToString` for your data objects to take an `IStringLocalizer` object.
+
 ## Client Side
 The client side also has some globalization support built in. Localization on the client side uses an adapted version of [LocalePlanet](http://www.localeplanet.com/)'s [translate API](http://www.localeplanet.com/api/translate.html). The documentation there will be helpful, but there have been two significant changes to VueCoreFramework's TypeScript variation on the library:
 * The API's main export is "`_t`" (not just "`_`" as in the original library), and does not provide the option to override this with a different choice.
